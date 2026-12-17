@@ -1,0 +1,19 @@
+<h1>自主选角度</h1><p>选一个主要目标，看看用自带键盘打字时适合先试哪一档。</p>
+<section><form id="profile">
+<h2>你最想改善什么？</h2>
+<select name="goal" aria-label="首要目标"><option value="balance">整体舒适与姿势</option><option value="neck">颈部疲劳</option><option value="wrist">腕部疲劳</option></select>
+<fieldset><legend>平时主要做什么？</legend><div class="segments">
+<label><input type="radio" name="task" value="write" checked><span>写作业</span></label>
+<label><input type="radio" name="task" value="code"><span>写代码</span></label>
+<label><input type="radio" name="task" value="read"><span>阅读资料</span></label>
+<label><input type="radio" name="task" value="notes"><span>听课记笔记</span></label>
+</div></fieldset>
+<div id="areas">哪里不舒服？ <span class="note">可多选，无不适可跳过</span></div>
+<div role="group" aria-labelledby="areas" class="chips"></div>
+<details><summary>对比我现在的角度</summary><label>当前档位<select name="current"><option value="">不确定，自动选择对比档</option><option value="0">0°</option><option value="10">10°</option><option value="20">20°</option><option value="30">30°</option><option value="40">40°</option><option value="50">50°</option><option value="60">60°</option><option value="70">70°</option></select></label></details>
+<details id="info"><summary>个人资料 · 选填</summary><small>仅在手腕优先且资料完整、处于样本范围时用于估算。</small>
+<div class="fields"><label>年龄 / 岁<input name="age" type="number" min="1" max="120" placeholder="20"></label><label>身高 / cm<input name="height" type="number" min="50" max="250" step="any" placeholder="168"></label><label>日均 / 小时<input name="hours" type="number" min="0.01" max="24" step="any" placeholder="3.5"></label></div></details>
+<small>目标决定初始档位，使用场景和不适部位用于补充建议。</small><button>查看建议角度</button></form>
+<div id="result" tabindex="-1" hidden aria-live="polite"><div class="row"><strong>建议先试</strong><span id="next" class="tag"></span></div><div id="angle"></div>
+<p id="taskTip"></p><p id="trial"></p><div id="tip"></div><details><summary>为什么推荐这一档？</summary><p id="why"></p><small id="scope"></small></details><details><summary>两档对比 · 七项指标</summary><table id="compare"></table>
+<small>20 人均值。速度以字符/分钟计，错误率以百分比计，其余为 1–7 分。速度与舒适度越高越好，其他指标越低越好。均值差异只供参考。</small><p id="reason"></p></details><button id="again">调整我的选项</button></div></section>

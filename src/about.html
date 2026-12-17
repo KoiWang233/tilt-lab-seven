@@ -1,0 +1,26 @@
+<h1>实验介绍</h1><p>20 名同学用笔记本自带键盘，在 8 个档位各打字 3 分钟。我们记录了姿势、输入表现和身体感受。</p>
+<section><h2 id="chartTitle" aria-live="polite"></h2><label class="metric">查看指标<select id="metric"></select></label><figure><div class="scale"></div><figcaption></figcaption></figure>
+<p>从 20° 调到 30° 后，颈部疲劳平均降低 0.25 分，手腕疲劳却增加了 1 分。</p>
+<button id="compareOpen">比较两个档位</button></section><dialog id="angleCompare" aria-labelledby="compareTitle">
+  <h2 id="compareTitle">比较八档倾角</h2><p>选择两个档位，比较 20 名同学短时打字后的平均感受。</p>
+  <div class="angles"><label>第一个档位<select id="angleA"></select></label><label>第二个档位<select id="angleB"></select></label></div>
+  <div aria-live="polite"><table><thead><tr><th scope="col">自评指标</th><th scope="col" id="headA"></th><th scope="col" id="headB"></th></tr></thead><tbody id="metricRows"></tbody></table></div>
+  <p>每项满分 7 分。疲劳分越低越好，舒适度分越高越好。</p><p id="delta"></p><form method="dialog"><button>关闭对比</button></form>
+</dialog><details><summary>为什么要试两档？</summary><p>期末分析剔除 4 人的姿势样例后，16 人中只有 3 人把 20° 评为唯一最舒服的档位。由 20° 调至 30° 时，14 人的姿势总分不变，11 人却觉得手腕更累。</p><p>保持桌椅和文字不变，每档试打 3 分钟，中间休息。分别记下颈、肩、腕的疲劳程度和输错的字数。两档相近时，选更容易放松肩膀、保持手腕自然的一档。有不适就停止试打。</p></details>
+<details><summary>照片和不适选项怎样影响建议？</summary><p>首要目标决定起始档位。勾选部位和照片只补充姿势提示。实验没有测量腰背疲劳。照片在本机用 MediaPipe 估算可见关节的位置，受视角和遮挡影响，请核对标记。单张照片无法判断疾病或完整 RULA 得分。</p><a href="https://www.osha.gov/etools/computer-workstations/positions">工位姿势参考 · OSHA</a></details>
+<details id="rula"><summary>RULA 姿势评分说明</summary>
+<p><strong>RULA（快速上肢评估法）</strong>是我们用来观察打字姿势的评分工具。评分员按实验记录表评姿势，参与者在每轮打字后另填舒适度和疲劳问卷。这两类分数分别反映观察到的姿势负荷和个人感受。</p>
+<ol>
+<li><strong>看录像，分两组评姿势。</strong>从打字稳定时的录像选取代表画面。A 组看上臂、前臂、手腕弯曲和手腕扭转，例如手腕是否接近中立位。B 组看颈部、躯干和腿部，例如低头程度、躯干有无前倾、双脚是否有支撑。</li>
+<li><strong>查表得到总分。</strong>分别查表 A 和表 B，得到两组姿势分。本实验对重复打字统一计肌肉使用 +1、外部负荷 0。将调整后的 A、B 两个得分交叉查表 C，得到一次观察的总分（1–7 分）。</li>
+<li><strong>读分数，判断是否需要调整。</strong>对单次姿势观察，1–2 分表示在避免长期保持或重复的条件下可接受，3–4 分提示进一步调查、可能需调整，5–6 分提示尽快调查并调整，7 分提示立即调查并调整。页面上的小数是该档位多人的平均值，行动等级按单次观察的整数分判读。</li>
+</ol>
+<p><strong>这怎样影响推荐？</strong>选“整体舒适与姿势”时，系统同时考虑较低的 RULA 和较高的舒适度，两项等权。选择颈部或腕部优先时，对应部位的自评疲劳权重更高，RULA 仍参与选档。</p>
+<details><summary>20° 档的 3.40 分从哪里来？</summary><p>当前选档沿用汇总表的 20 人口径，20° 档 RULA 均值为 3.40。原表标注 07–10 号的双评及共识值为合成样例。剔除这 4 人后，其余 16 人的该档均值为 3.38。20 人的整体舒适度均值 5.05/7 来自另一张主观问卷。</p></details>
+<p class="note"><a href="https://pubmed.ncbi.nlm.nih.gov/15676903/">RULA 方法原文 · McAtamney 与 Corlett（1993）</a></p>
+</details>
+<details><summary>了解数据和计算方法</summary><p>样本为 20 名大学生，年龄 19–21 岁，身高 158–179 cm，日均电脑使用 1–10 小时。每人测试 0° 至 70° 的八个档位，每档打字 3 分钟。日均使用时长是背景资料，实验没有测量连续数小时使用的效果。</p><p>综合目标等权考虑 RULA 和舒适度。颈部或腕部优先时，相应疲劳指标的权重设为 4，前两项各为 1。这些权重是原型的设计选择。按参与者留一检验比较组平均和带正则化的个人资料模型；仅在同目标的留出误差较小时启用个人估算。超出任一样本范围时回到组平均。尚无独立样本验证。</p></details>
+<script>
+/* shared recommendation data */
+/* studio code */
+</script></body></html><a class="link" href="/ask">实验问答 →</a>　<a class="link" href="/opening">回看片头 →</a>

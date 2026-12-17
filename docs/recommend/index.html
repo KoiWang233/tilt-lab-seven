@@ -1,0 +1,238 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>自主选角度 · 倾角实验室</title><style>
+:root{color-scheme:dark;--gold:#ffc262;--ink:#f1ece1;--line:#484131;--muted:#c3bcae}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#100f0c;font:18px/1.65 system-ui,sans-serif}
+main{max-width:1190px;margin:auto;padding:22px 30px 60px}header,nav,.row,.scale{display:flex;align-items:center;gap:16px}header,.row{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:16px;color:var(--gold);font:bold 18px monospace;letter-spacing:.05em}
+a,summary{color:var(--gold);cursor:pointer}nav a{color:var(--muted);font:17px system-ui;text-decoration:none;letter-spacing:0}a:hover{text-decoration:underline}
+h1{font-size:clamp(34px,4vw,54px);line-height:1.25;margin:30px 0 6px;letter-spacing:-.025em}h2{font-size:25px;margin:0 0 15px}
+p{margin:6px 0 14px}small,.note,figcaption{color:var(--muted);font-size:16px}small{display:block}
+.grid{display:grid;grid-template-columns:1fr 1.13fr;gap:22px;margin:24px 0;align-items:start}
+section{min-width:0;border:1px solid var(--line);background:#191811;padding:26px;border-radius:12px}
+select,input,button,.upload,.chip span{font:inherit;border:1px solid #756341;border-radius:7px;background:#11110d;color:inherit;padding:10px 12px;cursor:pointer}
+select,button,input[type=number]{display:block;width:100%;margin:6px 0 16px;min-width:0}
+input[type=number]{cursor:text;padding:8px}
+button{background:var(--gold);color:#241a0a;font-size:21px;font-weight:700;margin:20px 0 0}
+button:hover,.upload:hover{filter:brightness(1.1)}.chips{display:flex;flex-wrap:wrap;gap:9px;margin:9px 0 20px}
+.chip input,.upload input{position:absolute;opacity:0;width:1px;height:1px}.chip span{display:block;padding:7px 15px}
+.chip :checked+span{color:var(--gold);border-color:var(--gold);background:#362912}.chip :checked+span:before{content:"✓ "}
+:focus-visible,.chip:focus-within span,.upload:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+.upload{display:block;text-align:center;color:var(--gold);border-style:dashed;margin:10px 0}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;font-size:16px;margin-top:12px}
+details{padding:14px 0;border-top:1px solid var(--line)}details[open]>summary{margin-bottom:10px}
+summary{font-weight:600}#answer{border-top:3px solid var(--gold);scroll-margin:12px}
+#angle{font:bold clamp(70px,7vw,100px)/1 monospace;color:var(--gold)}.tag{color:var(--gold);font:16px monospace}
+.scale{align-items:end;height:150px;gap:9px;margin-top:18px}.bar{text-align:center;flex:1;color:var(--muted);font:15px monospace}
+.bar i{display:block;margin:6px auto;background:#736144;border-radius:4px 4px 0 0;width:85%}.best{color:var(--gold);font-weight:bold}.best i{background:var(--gold)}
+figure{margin:16px 0}figcaption{margin-top:10px}#tip{border-left:3px solid var(--gold);padding-left:14px}
+table{width:100%;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums}td,th{padding:6px 2px;border-bottom:1px solid var(--line);text-align:right}th:first-child{text-align:left}thead{color:var(--gold)}
+canvas{max-width:100%;max-height:320px}#clear{width:auto;background:transparent;color:var(--gold);font-size:16px;margin:6px 0;padding:5px 12px}
+[hidden]{display:none!important}li{margin-bottom:10px}
+@media(max-width:840px){main{padding:16px}.grid{grid-template-columns:1fr;gap:16px}section{padding:18px}header,nav{gap:10px;font-size:15px}nav a,.fields{font-size:15px}body{font-size:17px}.scale{gap:2px}.bar{font-size:13px}.chip span{padding:6px 11px}}
+main{max-width:785px}header a{font:17px system-ui;letter-spacing:0;text-decoration:none}
+h1{font-size:clamp(36px,5vw,48px);margin-top:7vh}
+main>p{color:var(--muted);margin:10px 0 28px}
+section{margin-bottom:22px;padding:clamp(18px,4vw,34px)}
+section h2{font-size:23px}section button{margin-top:26px}summary{font-size:17px;font-weight:500;color:var(--muted)}
+svg{width:46px;height:46px;stroke:var(--gold);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.upload{font-weight:bold;display:flex;gap:12px;align-items:center;justify-content:center;background:var(--gold);color:#191811;font-size:21px;padding:19px;margin:0 0 15px}
+.upload svg{width:32px;height:32px;stroke:currentColor}
+#clear{margin:12px auto 20px}#status{font-size:19px;text-align:left}
+.drop{text-align:center}.drop h2{margin:12px 0;text-align:left;color:var(--gold)}
+.link{display:inline-block;margin-top:20px;text-decoration:none}
+dialog{width:min(530px,94vw);background:#191811;color:var(--ink);padding:22px;border:1px solid var(--line);border-radius:12px}
+dialog::backdrop{background:#000c}.angles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+em{color:var(--gold);font-style:normal;font-size:1.25em}
+#profile select{margin-bottom:22px}#profile button{margin-top:18px}#result:focus{outline:none}
+.home{min-height:100vh;background:radial-gradient(ellipse at 50% 25%,#2d2112 0,transparent 55%),#100f0c}
+.home main{max-width:1110px}.home h1{text-align:center;font-size:clamp(46px,5.7vw,76px);margin:clamp(70px,15vh,180px) auto 0;letter-spacing:.02em}
+.home h1 span{color:var(--gold)}.home main>p{text-align:center;font-size:clamp(17px,1.7vw,22px);margin:16px auto 8vh}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.choices a{position:relative;display:grid;padding:32px 25px;gap:10px;background:#1b1912;border:1px solid var(--line);border-radius:15px;color:var(--ink);transition:background .2s,border-color .2s}
+.choices a:hover,.choices a:focus-visible{background:#2d2416;border-color:var(--gold);text-decoration:none}
+.choices a:after{content:"↗";position:absolute;right:24px;top:25px;font-size:25px;color:var(--gold)}
+.choices b{font-size:27px;margin-top:20px}.choices span{font-size:16px;color:var(--muted)}
+.home header span{color:var(--muted);font:16px system-ui}
+@media(max-width:860px){
+.home h1{font-size:clamp(32px,7vw,48px);margin-top:9vh}.choices{grid-template-columns:1fr;gap:14px;max-width:540px;margin:auto}
+.choices a{padding:20px 12px;grid-template-columns:50px auto;gap:6px;align-items:center}
+.choices svg{grid-row:span 2;width:36px;justify-self:center}.choices b{margin:0;font-size:22px}.choices span{font-size:15px}
+.choices a:after{top:14px;right:16px;font-size:21px}.home main>p{margin-bottom:5vh}.home h1 span{display:block}
+}
+
+/* Shared controls and typography */
+:root{--line:#494032;--gold:#ffc262;--muted:#c9c0b1;accent-color:var(--gold)}
+body{min-height:100vh;background:radial-gradient(ellipse at top,#201b12,transparent 65%),#100f0c;font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+header{padding-block:8px 21px;letter-spacing:.1em}
+header strong:before{content:"";display:inline-block;width:20px;height:14px;vertical-align:middle;margin-right:10px;background:linear-gradient(155deg,transparent 43%,var(--gold) 45% 55%,transparent 57%);border-bottom:2px solid}
+.home{background:radial-gradient(ellipse at 50% 32%,#38271380,transparent 63%),#100f0c}
+.home:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#ffc26230 .8px,transparent 1px);background-size:23px 23px;mask-image:linear-gradient(transparent,#000 35%,transparent 95%)}
+.home main{position:relative}
+.home h1 span{background:linear-gradient(117deg,#ffe2a2,#ffb248);background-clip:text;color:transparent}
+.choices a,section,dialog{background:linear-gradient(135deg,#242017,#191711 80%);box-shadow:0 12px 36px #0002,inset 0 1px #fff1;border-radius:18px}
+.choices a{overflow:hidden;transition:transform .2s,border-color .2s,background .2s}
+.choices a:before{content:"";position:absolute;pointer-events:none;inset:0;background:radial-gradient(circle at 0 0,#ffc2620d,transparent 65%)}
+.choices a:after{border:1px solid #ffd69040;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:19px}
+.choices a:hover:after,.choices a:focus-visible:after{color:#1d1508;background:var(--gold)}
+.choices svg{padding:10px;width:62px;height:62px;border:1px solid #ffc26233;border-radius:16px;background:#ffc2620d}
+.choices b{letter-spacing:.035em}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.choices a:hover{transform:translateY(-5px)}}
+main:not(.home main) h1{margin-top:clamp(24px,5vh,56px)}
+button:not(#clear),.upload{border:1px solid #ffce7a;border-radius:11px;background:linear-gradient(110deg,#ffcf80,#ffb84e);box-shadow:0 5px 20px #ffbb470d;font-size:20px}
+button:active,.upload:active{filter:brightness(.9)}
+select,input[type=number]{background:#14120e;border-color:#5e5340;border-radius:10px}
+select:hover,summary:hover{color:var(--gold)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--gold);font:22px monospace}
+details[open]>summary:after{content:"−"}
+fieldset{border:none;min-width:0;margin:0 0 20px;padding:0}
+legend,#areas{font-weight:600;padding:0}legend{margin-bottom:8px}
+.note{font-weight:400;font-size:15px}
+.segments{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;background:#12110d;border:1px solid var(--line);border-radius:12px}
+.segments label{margin:0;position:relative}
+.segments input{position:absolute;opacity:0;width:1px;height:1px}
+.segments span{display:block;text-align:center;padding:9px 0;cursor:pointer;border-radius:8px;font-size:17px}
+.segments input:checked+span{color:var(--gold);background:#41301a;box-shadow:inset 0 0 0 1px #ffc26288;font-weight:bold}
+.segments input:focus-visible+span{outline:2px solid var(--gold)}
+.chips{gap:8px}.chip span{border-radius:24px;font-size:17px;border-color:#5e5340;background:transparent;padding:8px 15px}
+.chip :checked+span:before{content:none}.chip :checked+span{color:#241704;background:#ffd38e;font-weight:600}
+.chip:hover span,.segments span:hover{box-shadow:inset 0 0 0 1px var(--gold)}
+#angle{margin:16px 0}#next{padding:7px 12px;border-radius:24px;border:1px solid #ffc26255}
+#taskTip{font-weight:600}#tip{color:var(--muted);font-size:17px}
+#overlay{display:block;margin:8px auto;color:var(--gold);cursor:pointer}#overlay input{width:18px;height:18px;vertical-align:middle}
+canvas{border-radius:10px}
+.metric{display:flex;align-items:center;gap:14px;font-size:16px}.metric select{width:auto;margin:0;font-size:17px;padding:7px 12px}
+.bar i{background:linear-gradient(#907952,#56462e);border-radius:6px 6px 0 0}
+.best i{background:linear-gradient(#ffda94,#e99c24);box-shadow:0 0 16px #ffc2621a}
+.bar{font-variant-numeric:tabular-nums}
+figure{margin-bottom:20px}#compare td:nth-child(2){color:var(--gold)}
+@media(max-width:860px){
+.choices svg{width:46px;height:46px;padding:7px;border-radius:12px}
+.choices a{gap:6px 12px}.choices a:after{width:25px;height:25px;font-size:16px}
+.home header span,header strong{font-size:14px}
+}
+@media(max-width:540px){
+.segments{grid-template-columns:1fr 1fr}.segments span{font-size:16px}
+.chip span{padding:7px 12px;font-size:16px}.note{font-size:14px}
+.bar{font-size:clamp(10px,3.1vw,14px)}.scale{gap:1px}
+#profile h2{font-size:21px}.home h1{margin-top:6vh}
+}
+</style></head><body class="recommend"><main><header><strong>TILT LAB / 07</strong><a href="../">← 返回首页</a></header><h1>自主选角度</h1><p>选一个主要目标，看看用自带键盘打字时适合先试哪一档。</p>
+<section><form id="profile">
+<h2>你最想改善什么？</h2>
+<select name="goal" aria-label="首要目标"><option value="balance">整体舒适与姿势</option><option value="neck">颈部疲劳</option><option value="wrist">腕部疲劳</option></select>
+<fieldset><legend>平时主要做什么？</legend><div class="segments">
+<label><input type="radio" name="task" value="write" checked><span>写作业</span></label>
+<label><input type="radio" name="task" value="code"><span>写代码</span></label>
+<label><input type="radio" name="task" value="read"><span>阅读资料</span></label>
+<label><input type="radio" name="task" value="notes"><span>听课记笔记</span></label>
+</div></fieldset>
+<div id="areas">哪里不舒服？ <span class="note">可多选，无不适可跳过</span></div>
+<div role="group" aria-labelledby="areas" class="chips"></div>
+<details><summary>对比我现在的角度</summary><label>当前档位<select name="current"><option value="">不确定，自动选择对比档</option><option value="0">0°</option><option value="10">10°</option><option value="20">20°</option><option value="30">30°</option><option value="40">40°</option><option value="50">50°</option><option value="60">60°</option><option value="70">70°</option></select></label></details>
+<details id="info"><summary>个人资料 · 选填</summary><small>仅在手腕优先且资料完整、处于样本范围时用于估算。</small>
+<div class="fields"><label>年龄 / 岁<input name="age" type="number" min="1" max="120" placeholder="20"></label><label>身高 / cm<input name="height" type="number" min="50" max="250" step="any" placeholder="168"></label><label>日均 / 小时<input name="hours" type="number" min="0.01" max="24" step="any" placeholder="3.5"></label></div></details>
+<small>目标决定初始档位，使用场景和不适部位用于补充建议。</small><button>查看建议角度</button></form>
+<div id="result" tabindex="-1" hidden aria-live="polite"><div class="row"><strong>建议先试</strong><span id="next" class="tag"></span></div><div id="angle"></div>
+<p id="taskTip"></p><p id="trial"></p><div id="tip"></div><details><summary>为什么推荐这一档？</summary><p id="why"></p><small id="scope"></small></details><details><summary>两档对比 · 七项指标</summary><table id="compare"></table>
+<small>20 人均值。速度以字符/分钟计，错误率以百分比计，其余为 1–7 分。速度与舒适度越高越好，其他指标越低越好。均值差异只供参考。</small><p id="reason"></p></details><button id="again">调整我的选项</button></div></section></main><script>const MODEL={"groups": {"balance": {"base": [4.05, 4.525, 4.825, 4.675, 4.2, 3.525, 2.9, 2.225], "coef": [[-0.05816102478379621, -0.12282128764354572, -0.1037470311184476, -0.21139466059840464, -0.04878462802829563, 0.02313286964316446, -0.058092750251851455, 0.09496718686512497], [-0.007215901459676909, -0.005265858549451201, -0.002478538957028531, 0.040411886008387736, -0.06935273757834558, -0.08301355700947473, -0.014297367026433505, -0.1346965864263419], [-0.05006955615242049, 0.12505394150594265, 0.011246237439256117, -0.046106572137026645, -0.13039793338069242, -0.23517922567497823, -0.24108311987600586, -0.27888039485467303]], "useProfile": false, "loss": [0.5, 0.525]}, "neck": {"base": [4.449999999999999, 4.908333333333333, 5.175, 5.291666666666667, 5.033333333333333, 4.408333333333333, 4.066666666666667, 3.1750000000000003], "coef": [[-0.05205800303434791, -0.1538710038158437, -0.19447077190994805, -0.1755719587652691, -0.11488369118227727, 0.03111795746213914, -0.044332068016861334, -0.08075071476039218], [0.041818790957419825, 0.06481348403054096, 0.08083358787912041, 0.06282359006779221, -0.05500886320804431, -0.13780200160890604, -0.013123124023639974, -0.16092012024063906], [-0.1771365110327112, 0.0023385415873006872, -0.08927380853838202, -0.13435735239574534, -0.25704495094809193, -0.3584141856433123, -0.2630512719770977, -0.25408597248326925]], "useProfile": false, "loss": [0.5583333333333332, 0.7416666666666666]}, "wrist": {"base": [5.416666666666666, 5.475, 5.508333333333333, 4.791666666666666, 4.333333333333333, 3.341666666666666, 2.833333333333333, 2.108333333333333], "coef": [[0.02379473865771824, -0.02450857563326463, -0.03822664808708107, -0.015613525857180333, -0.04447720383270501, -0.034319504460901186, -0.031021234285158995, 0.0243111478778313], [0.128713890573397, 0.09675778718843972, -0.011345740109165439, -0.06341687658577459, -0.06302034079241944, -0.11361248015729836, -0.013853948208512318, -0.13668590241878567], [0.05926246612256368, 0.06458260208594098, -0.0640887297659784, -0.10616966969980116, -0.132092168088188, -0.37544981454537213, -0.30941690550253814, -0.2504959466853643]], "useProfile": true, "loss": [0.7583333333333332, 0.7]}}, "means": [[56.525, 4.089, 3.35, 2.55, 1.9, 4.15, 4.05], [55.55, 3.5335, 2.9, 2.5, 2.05, 4.75, 3.7], [57.7, 3.0335, 2.65, 2.35, 2.15, 5.05, 3.4], [50.3, 3.55, 2.4, 2.9, 3.15, 4.85, 3.5], [50.2, 3.5485, 2.55, 2.8, 3.6, 3.95, 3.55], [51.6, 4.145, 3.15, 3.5, 4.75, 3.25, 4.2], [50.35, 5.2795, 3.35, 3.85, 5.2, 2.85, 5.05], [50.9, 4.665, 4.35, 4.45, 5.95, 2.0, 5.55]], "bounds": [[19.0, 158.0, 1.0], [21.0, 179.0, 10.0]], "mu": [20.2, 166.15, 3.5], "sd": [0.6782329983125269, 6.190920771581559, 2.0124611797498106]};
+const goals = {balance:'综合舒适',neck:'优先减轻颈部疲劳',wrist:'优先减轻腕部疲劳'};
+function choose(values,goal){
+ const group=MODEL.groups[goal];
+ const outside=values.some((v,i)=>v<MODEL.bounds[0][i]||v>MODEL.bounds[1][i]);
+ const personalized=!outside&&group.useProfile;
+ const scores=group.base.map((mean,j)=>personalized?mean+values.reduce((sum,v,i)=>sum+(v-MODEL.mu[i])/MODEL.sd[i]*group.coef[i][j],0):mean);
+ const best=scores.indexOf(Math.max(...scores)),angle=best*10;
+ const [speed,err,neck,shoulder,wrist,comfort,rula]=MODEL.means[best];
+ const reference=outside?'你的资料中有项目超出样本范围，本次采用同一目标的组平均结果。':personalized?'腕部优先模型使用年龄、身高、日均时长估算各档表现。在 20 人逐人留出检验中，它仅略优于组平均，结果用于试调。':'在逐人留出检验中，加入年龄、身高和日均时长未改善这个目标的推荐，本次采用组平均结果。';
+ const tradeoff=goal==='neck'?'从 20° 调到 30°，颈部疲劳均值从 2.65 降至 2.40，腕部疲劳从 2.15 升至 3.15。':goal==='wrist'?'腕疲劳均值在 0° 为 1.90，在 20° 为 2.15，在 70° 达到 5.95。选档时也计入了整体舒适度和姿势评分。':'20° 的平均舒适度最高、RULA 总分最低。与 10°、30° 相比，这两项的配对差异均未达校正后的显著标准。';
+ return {angle,goal:goals[goal],personalized,outside,reference,tradeoff,rula,comfort,neck,wrist,speed,err};
+}
+function trialPlan(result,goal){
+ const {angle}=result;
+ const lower=angle>0;
+ const next=lower?angle-10:10;
+ const cue=lower?'如果打字时手腕比平时更累':'如果手腕放松，但看屏幕时总想低头';
+ const compare='用自带键盘敲同一小段文字。如果这档用着顺手，可以先保留。'+cue+'，再试 '+next+'°，比较两次的感受。';
+ const reason=goal==='balance'?'你优先考虑整体舒适。20 人试打时，20° 的舒适度均值为 5.05/7，在八档中最高。该档的全表 RULA 均值也是八档中最低的。它适合作为比较其他档位的起点。':
+ goal==='neck'?'你最在意颈部感受。在 30° 和 20°，组平均颈部疲劳分别为 2.40 和 2.65，腕部疲劳分别为 3.15 和 2.15。先试 30° 时，值得同时留意手腕。':
+ '你最在意手腕。选档时，腕部疲劳的权重高于舒适度和姿势评分。'+angle+'° 的组平均腕部疲劳为 '+result.wrist.toFixed(2)+'/7，试打时可以用自己的手腕感受核对。';
+ return {next,cue,compare,reason};
+}
+
+// Mean wrist-position scores from the RULA table, excluding example records 07–10.
+const wristPositionMeans=[1.6875,1.6875,1.75,1.9375,2.25,2.4375,3.125,3.25];
+function postureAdvice(goal,angle,next){
+ if(goal==='balance'){
+  return 'RULA（快速上肢评估法）把颈部、躯干和上肢的打字姿势合起来评分，分数越低，观察到的姿势负荷越小。剔除样例后的 16 人中，20° 的平均总分为 3.38，是八档中最低的。用 20° 作起点时，可以同时留意两件事：看屏幕是否总要低头，敲键盘时手背是否一直向上翘。';
+ }
+ if(goal==='neck'){
+  return '先试 30° 的依据是这一档的颈部自评疲劳均值最低。RULA（快速上肢评估法）还会观察手腕弯曲：剔除样例后的 16 人中，从 20° 升到 30°，手腕姿势分项均值从 1.75 升到 1.94。比较这两档时，除了感受脖子是否轻松，也看看手背是否更容易向上翘。';
+ }
+ const here=wristPositionMeans[angle/10].toFixed(2),other=wristPositionMeans[next/10].toFixed(2);
+ const comparison=here===other?'这两档的组均值相同，试打时按自己的手腕感受选。':'试打时留意哪一档更容易让手背与前臂自然成线。';
+ return 'RULA（快速上肢评估法）会观察敲键时手腕偏离中立位的程度。剔除样例后的 16 人中，'+angle+'° 和 '+next+'° 的手腕姿势分项均值分别为 '+here+' 和 '+other+'，较低的分数表示观察到的姿势更接近中立位。'+comparison;
+}
+
+const $=s=>document.querySelector(s), form=$('#profile');
+const tips={
+ '颈部':'把屏幕移到正前方，放大文字，观察能否少向前探头。',
+ '肩部':'放松双肩，让肘部靠近身体，不必抬肩够键盘。',
+ '上背':'把电脑拉近一些，试试靠住椅背后能否自然打字。',
+ '腰部':'坐到椅面后方，让靠背支撑腰部，双脚平放或用脚踏。',
+ '前臂':'把键盘移到肘部附近，给前臂留出支撑空间，避免压在桌沿。',
+ '手腕':'让手背和前臂自然成线。若手背上翘，试试降低一档或使用外接键盘。'
+};
+for(const area of Object.keys(tips)){
+ $('.chips').insertAdjacentHTML('beforeend','<label class="chip"><input type="checkbox" value="'+area+'"><span>'+area+'</span></label>');
+}
+
+function showTips(){
+ const parts=Array.from($('.chips').querySelectorAll(':checked'),c=>c.value+'　'+tips[c.value]);
+ $('#tip').replaceChildren(...parts.map(s=>{const p=document.createElement('p');p.textContent=s;return p}));
+}
+const scenarios={
+ write:'写作业时，两档各输入同一段文字，比较错字和手腕感受。',
+ code:'写代码时，选一段包含符号和缩进的代码，观察按组合键时手腕是否上翘。',
+ read:'阅读时，保持字号不变，比较哪一档更容易看清小字。角度来自打字实验，阅读时仅供试调。',
+ notes:'记笔记时，交替看屏幕和打字，留意是否需要频繁探头或抬肩。'
+};
+function calculate(){
+ const goal=form.elements.goal.value;
+ const values=['age','height','hours'].map(k=>form.elements[k].valueAsNumber);
+ const complete=goal==="wrist"&&values.every(Number.isFinite);
+ const r=choose(complete?values:[0,0,0],goal);
+ const plan=trialPlan(r,goal);
+ const current=form.elements.current.value;
+ const manual=current!==''&&Number(current)!==r.angle;
+ const other=manual?Number(current):plan.next;
+ $('#taskTip').textContent=scenarios[form.elements.task.value];
+ $('#angle').textContent=r.angle+'°';
+ $('#next').textContent=(manual?'当前档 ':'对比档 ')+other+'°';
+ $('#why').textContent=plan.reason;
+ $('#trial').textContent=manual?'与现在的 '+other+'° 相比，留意颈部和手腕的变化。':(current!==''?'当前档位已与建议一致。':'')+plan.cue+'，可再试 '+other+'°。';
+ $('#scope').textContent=(r.personalized?'按资料估算。':complete&&r.outside?'资料超出样本范围，采用组平均。':'按目标使用组平均。')+'仅供短时试调。网站沿用 20 人汇总，其中 4 人的姿势评分为样例。';
+ $('#reason').textContent=manual?'表中比较的是推荐档位与当前档位的实验均值，个人感受可能不同。':postureAdvice(goal,r.angle,other);
+ const rows=['速度','错误率','颈疲劳','肩疲劳','腕疲劳','舒适度','RULA 总分'].map((name,i)=>
+   '<tr><th>'+name+'</th>'+[r.angle,other].map(a=>'<td>'+MODEL.means[a/10][i].toFixed(2)+(i===1?'%':'')+'</td>').join('')+'</tr>');
+ $('#compare').innerHTML='<thead><tr><th>指标</th><th>'+r.angle+'°</th><th>'+other+'°</th></tr></thead><tbody>'+rows.join('')+'</tbody>';
+ document.querySelectorAll("#result details").forEach(d=>d.open=false);
+ showTips();$('#result').hidden=false;$('#profile').hidden=true;
+}
+form.oninput=e=>{
+ if(e.target.type==='file')return;
+ if(!$('#result').hidden&&form.checkValidity())calculate();
+ else{$('#result').hidden=true;$('#profile').hidden=false}
+};
+form.addEventListener('invalid',()=>$('#info').open=true,true);
+form.onsubmit=e=>{e.preventDefault();calculate();$('#result').focus();$('#result').scrollIntoView({block:'nearest'})};
+
+
+$('#again').onclick=()=>{$('#result').hidden=true;form.hidden=false;form.elements.goal.focus()};
+function toggleInfo(){
+ const info=$('#info');
+ info.hidden=form.elements.goal.value!=='wrist';
+ info.querySelectorAll('input').forEach(x=>x.disabled=info.hidden);
+}
+form.elements.goal.onchange=toggleInfo;toggleInfo();
+</script></body></html>
