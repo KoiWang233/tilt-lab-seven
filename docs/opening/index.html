@@ -759,12 +759,7 @@ async function phaseRewrite(){
 async function phaseVerify(){
   $("#b-stage").textContent = "VERIFY";
   setCodeSpeed(40);
-  await type("[LAB7] 核对实验设计与均值摘要。", "sys");
-  await type("  SAMPLE    20 人  ✔", "ok", 1);
-  await type("  ANGLES     8 档  ✔", "ok", 1);
-  await type("  RECORDS  160 条  ✔", "ok", 1);
-  await type("  STEP      10°   ✔", "ok", 1);
-  await type("  TASK       3 MIN ✔", "ok", 1);
+  await type("[LAB7] 查看各档指标均值。", "sys");
   await type("[LAB7] 八档数据已汇总。", "sys");
   mainLine("");
   await type("[LAB7] 对照结果就绪。", "sys");
