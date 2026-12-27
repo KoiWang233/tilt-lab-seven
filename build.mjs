@@ -20,7 +20,6 @@ function layout(name,title,data=''){
 const pages = {
   '/':layout('home','首页'),
   '/photo':layout('photo','坐姿识图'),
-  '/about':layout('about','实验介绍','const MODEL='+read('src/model.json')+';'),
   '/recommend':layout('recommend','自主选角度',selection),
   '/opening': read('src/intro.html').replace('/* comparison data */ []', JSON.stringify(JSON.parse(read('src/model.json')).means.map(row => [row[2],row[4],row[5]]))),
   '/ask': read('src/ask.html'),
@@ -31,13 +30,13 @@ const pages = {
 // Relative links keep visitors inside the GitHub Pages project path.
 function pagesHtml(html, fromHome) {
   const base = fromHome ? './' : '../';
-  return html.replace(/href="\/(photo|about|opening)"/g,(_,path)=>'href="'+base+path+'/"').replaceAll('href="/"', 'href="' + base + '"')
+  return html.replace(/href="\/(photo|opening)"/g,(_,path)=>'href="'+base+path+'/"').replaceAll('href="/"', 'href="' + base + '"')
     .replaceAll('href="/ask"', 'href="' + base + 'ask/"')
     .replaceAll('href="/recommend"', 'href="' + base + 'recommend/"')
     .replaceAll("fetch('/api/", "fetch('" + api + "/api/");
 }
 write('docs/index.html', pagesHtml(pages['/'], true));
-for (const name of ['recommend','ask','opening','about','photo']) {
+for (const name of ['recommend','ask','opening','photo']) {
   write('docs/' + name + '/index.html', pagesHtml(pages['/' + name], false));
 }
 write('docs/LICENSE.txt', pages['/LICENSE.txt']);

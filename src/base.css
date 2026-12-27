@@ -46,7 +46,7 @@ em{color:var(--gold);font-style:normal;font-size:1.25em}
 .home{min-height:100vh;background:radial-gradient(ellipse at 50% 25%,#2d2112 0,transparent 55%),#100f0c}
 .home main{max-width:1110px}.home h1{text-align:center;font-size:clamp(46px,5.7vw,76px);margin:clamp(70px,15vh,180px) auto 0;letter-spacing:.02em}
 .home h1 span{color:var(--gold)}.home main>p{text-align:center;font-size:clamp(17px,1.7vw,22px);margin:16px auto 8vh}
-.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .choices a{position:relative;display:grid;padding:32px 25px;gap:10px;background:#1b1912;border:1px solid var(--line);border-radius:15px;color:var(--ink);transition:background .2s,border-color .2s}
 .choices a:hover,.choices a:focus-visible{background:#2d2416;border-color:var(--gold);text-decoration:none}
 .choices a:after{content:"↗";position:absolute;right:24px;top:25px;font-size:25px;color:var(--gold)}
